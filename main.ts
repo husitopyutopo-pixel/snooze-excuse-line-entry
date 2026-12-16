@@ -1,16 +1,19 @@
-// The Funniest One-Line Excuse for Hitting Snooze
-// A deterministic program: every run writes the same single excuse line.
-// Gate: /output/entry.txt must be UTF-8 text of 1 to 120 characters.
+// Gate: exactly one line of UTF-8 text, 1 to 120 characters,
+// written to /output/entry.txt with a trailing newline.
+// Voice: treat the alarm like a relationship that needs help,
+// so snoozing reads as a negotiated truce, not laziness.
+// The therapy framing gives the excuse a deadpan, confessional
+// tone, and "boundary" is the kind of word a therapist would
+// actually use, which makes the nine extra minutes feel earned.
+// Ending on "so far" leaves the joke open, as if more snoozes
+// are still being negotiated in future sessions.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const line =
-  "I didn't snooze my alarm; I granted my dreams a nine-minute extension to finish their performance review.";
+  "My alarm and I are in couples therapy, and snooze is the only boundary we've agreed on so far.";
 
-// Voice check: the excuse treats snoozing like a formal workplace request.
-// Nine minutes is the classic snooze interval, so the joke stays specific.
-// A local length guard keeps the entry inside the published gate.
 if (line.length < 1 || line.length > 120) {
-  throw new Error(`entry line length ${line.length} is outside 1..120`);
+  throw new Error(`entry length ${line.length} is outside 1..120`);
 }
 
 mkdirSync("/output", { recursive: true });
